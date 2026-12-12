@@ -56,8 +56,11 @@ public class AccountAggregate {
 
     @CommandHandler
     public  void handle(CreditAccountCommand command) {
-        if (command.getAmount() <= 0) {
-            throw new IllegalArgumentException("Initial balance must be >= 0");
+         if (this.status != AccountStatus.ACTIVATED) {
+             throw new RuntimeException("The account is not activated.");
+         }
+        if (command.getAmount() > this.balance) {
+            throw new IllegalArgumentException("Amount must be greater than balance.");
         }
         AggregateLifecycle.apply(new AccountCreditedEvent(
                 command.getAccountId(),
@@ -76,6 +79,10 @@ public class AccountAggregate {
         if (command.getAmount() <= 0) {
             throw new IllegalArgumentException("Initial balance must be >= 0");
         }
+        if (! this.status.equals(AccountStatus.ACTIVATED)) {
+            throw new RuntimeException("The account is not activated.");
+        }
+        if (command.getAmount() >= this.balance) {}
         AggregateLifecycle.apply(new AccountDebitedEvent(
                 command.getAccountId(),
                 command.getAmount(),

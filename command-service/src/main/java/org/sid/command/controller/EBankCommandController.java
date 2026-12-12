@@ -12,6 +12,7 @@ import org.sid.command.dto.CreateAccountRequestDTO;
 import org.sid.command.dto.CreditAccountRequestDTO;
 import org.sid.command.dto.DebitAccountRequestDTO;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -41,6 +42,7 @@ public class EBankCommandController {
     }
     @PostMapping("/credit")
     public CompletableFuture<String> creditAccount(@RequestBody CreditAccountRequestDTO creditAccountRequestDTO){
+
         CompletableFuture<String> response = commandGateway.send(
                 new CreditAccountCommand(
                         creditAccountRequestDTO.accountId(),
@@ -75,14 +77,17 @@ public class EBankCommandController {
     }
 
     @PostMapping("/changeStatus")
-    public CompletableFuture<String>  changeStatus(
-            @RequestBody ChangeAccountStatusRequestDTO changeAccountStatusRequestDTO){
-        CompletableFuture<String> response = commandGateway.send(
+    public CompletableFuture<ResponseEntity<String>>  changeStatus(@RequestBody ChangeAccountStatusRequestDTO changeAccountStatusRequestDTO){
+        CompletableFuture<ResponseEntity<String>> response = commandGateway.send(
                 new ChangeAccountStatusCommand(
                         changeAccountStatusRequestDTO.accountId(),
                         changeAccountStatusRequestDTO.status()
                 )
-        );
+        ).thenApply(
+                result -> ResponseEntity.ok("Account Changed Status")
+        ).exceptionally(ex -> ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body("Échec du changement de statut : " + ex.getCause().getMessage()));
         return response;
     }
 }

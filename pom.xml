@@ -11,6 +11,7 @@
     <groupId>org.sid</groupId>
     <artifactId>04-es-cqrs</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
     <name>04-es-cqrs</name>
     <description>04-es-cqrs</description>
     <url/>
@@ -20,6 +21,9 @@
     <developers>
         <developer/>
     </developers>
+    <modules>
+        <module>core-api</module>
+    </modules>
     <scm>
         <connection/>
         <developerConnection/>

@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: 'postgres:17.11'
+    environment:
+      - 'POSTGRES_DB=accounts_db'
+      - 'POSTGRES_PASSWORD=1234'
+      - 'POSTGRES_USER=admin'
+    volumes:
+      - ./data/accounts_data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+
+  pgadmin4:
+    image: dpage/pgadmin4
+    restart: always
+    ports:
+      - "8888:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: med@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: azer
+    volumes:
+      - ./data/pgadmin-data:/var/lib/pgadmin
