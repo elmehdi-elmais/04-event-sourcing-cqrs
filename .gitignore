@@ -32,3 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 data/
+.docker-compose.yml.swp
+*.swp
+target/
+.idea/

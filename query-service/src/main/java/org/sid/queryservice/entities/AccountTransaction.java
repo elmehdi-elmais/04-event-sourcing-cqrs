@@ -22,6 +22,7 @@ public class AccountTransaction {
     @Id
     private String id;
     private Instant timestamp;
+    private Double amount;
     @Enumerated
     private TransactionType type;
     @ManyToOne

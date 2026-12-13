@@ -1,6 +1,6 @@
 package org.sid.command.dto;
 
-import org.sid.command.enums.AccountStatus;
+import org.sid.enums.AccountStatus;
 
 /**
  * @author EL Mehdi EL MAIS

@@ -1,4 +1,4 @@
-package org.sid.command.enums;
+package org.sid.enums;
 
 /**
  * @author EL Mehdi EL MAIS

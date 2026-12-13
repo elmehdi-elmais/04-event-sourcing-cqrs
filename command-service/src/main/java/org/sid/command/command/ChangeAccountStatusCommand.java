@@ -3,7 +3,7 @@ package org.sid.command.command;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.axonframework.modelling.command.TargetAggregateIdentifier;
-import org.sid.command.enums.AccountStatus;
+import org.sid.enums.AccountStatus;
 
 /**
  * @author EL Mehdi EL MAIS

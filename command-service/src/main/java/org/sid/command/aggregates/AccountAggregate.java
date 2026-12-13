@@ -10,11 +10,11 @@ import org.sid.command.command.ChangeAccountStatusCommand;
 import org.sid.command.command.CreateAccountCommand;
 import org.sid.command.command.CreditAccountCommand;
 import org.sid.command.command.DebitAccountCommand;
-import org.sid.command.enums.AccountStatus;
-import org.sid.command.event.AccountChangedStatusEvent;
-import org.sid.command.event.AccountCreatedEvent;
-import org.sid.command.event.AccountCreditedEvent;
-import org.sid.command.event.AccountDebitedEvent;
+import org.sid.enums.AccountStatus;
+import org.sid.event.AccountChangedStatusEvent;
+import org.sid.event.AccountCreatedEvent;
+import org.sid.event.AccountCreditedEvent;
+import org.sid.event.AccountDebitedEvent;
 import org.springframework.stereotype.Component;
 
 /**

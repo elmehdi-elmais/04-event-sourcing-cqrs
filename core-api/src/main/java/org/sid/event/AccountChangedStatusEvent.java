@@ -1,18 +1,17 @@
-package org.sid.command.event;
+package org.sid.event;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.sid.command.enums.AccountStatus;
+import org.sid.enums.AccountStatus;
+
 
 /**
  * @author EL Mehdi EL MAIS
  */
 @AllArgsConstructor
 @Data
-public class AccountCreatedEvent {
+public class AccountChangedStatusEvent {
     private String accountId;
-    private  Double initialBalance;
-    private  String currency;
     private AccountStatus status;
 
 }
